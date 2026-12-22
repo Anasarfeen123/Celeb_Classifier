@@ -1,0 +1,12 @@
+import test from "node:test"; import assert from "node:assert/strict"; import {readFileSync,existsSync,readdirSync} from "node:fs";
+import {distance,rank,describe} from "../site/match.js";
+const people=JSON.parse(readFileSync("site/people.json","utf8")), html=readFileSync("site/index.html","utf8"), app=readFileSync("site/app.js","utf8");
+test("every star has a photo, a group, 128 numbers and a credit",()=>{assert.equal(people.length,142); assert.equal(new Set(people.map(p=>p.id)).size,142);
+  for(const p of people){assert.ok(existsSync(`site/people/${p.id}.webp`),p.id); assert.ok(["india","world"].includes(p.group)); assert.equal(p.face.length,128); assert.ok(p.face.every(Number.isFinite)); assert.ok(p.by&&p.lic,p.id); assert.match(p.page,/^https:\/\/commons\.wikimedia\.org\//)}});
+test("no photo is published without a credit",()=>assert.deepEqual(readdirSync("site/people").sort(),people.map(p=>p.id+".webp").sort()));
+test("a star's own numbers match that star first",()=>{for(const p of people){const r=rank(p.face,people); assert.equal(r[0].person.id,p.id); assert.ok(r[1].distance>=r[0].distance)}});
+test("groups only return their own people",()=>{for(const g of ["india","world"]) assert.ok(rank(people[0].face,people,g).every(r=>r.person.group===g)&&rank(people[0].face,people,g).length>=40)});
+test("distance is zero to itself and the same both ways",()=>{const [a,b]=people; assert.equal(distance(a.face,a.face),0); assert.equal(distance(a.face,b.face),distance(b.face,a.face))});
+test("the wording gets weaker with distance and admits a poor match",()=>{assert.equal(new Set([.3,.45,.5,.58,.9].map(d=>describe(d))).size,5); assert.match(describe(.9,"X"),/Nobody here looks much like you/)});
+test("the page loads nothing from other sites and sends nothing out",()=>{assert.doesNotMatch(html,/(src|<link[^>]*href)="https?:/); assert.doesNotMatch(app,/https?:\/\/|XMLHttpRequest|sendBeacon|method:/)});
+test("the pieces of the face model are all there",()=>{for(const m of ["tiny_face_detector","face_landmark_68","face_recognition"]) for(const f of ["-weights_manifest.json",".bin"]) assert.ok(existsSync(`site/vendor/model/${m}_model${f}`))});

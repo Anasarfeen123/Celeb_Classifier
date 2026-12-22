@@ -1,59 +1,68 @@
 # Celebrity Lookalike Finder
 
-Take a photo and see which celebrities you look most like.
+Take a photo and see which of 142 film stars you look most like.
 
-### [Try it in your browser →](https://celebritylookalike.streamlit.app/)
+### [Try it in your browser →](https://anasarfeen123.github.io/Celeb_Classifier/)
 
-It's hosted for free, so it may need a minute to wake up. Allow camera access when your browser asks.
+![The start page: a dressing-room mirror ringed with light bulbs, with buttons to use the camera or choose a photo](docs/screenshot.png)
+
+- **Private:** the matching happens on your device. Your photo is never uploaded or saved.
+- **Your top five:** your closest match appears in the mirror next to yours, followed by four more.
+- **Pick a crowd:** compare yourself with everyone, Indian cinema or Hollywood.
+- **Share it:** save the two mirrors as a picture.
 
 ## How it works
 
-1. **Find the face** in your photo with OpenCV and crop to it.
-2. **Clean it up** by improving contrast and reducing noise.
-3. **Describe it** as 2,048 numbers using ResNet50, a neural network trained on everyday images.
-4. **Compare** those numbers with photos of about 140 celebrities, using cosine similarity.
-5. **Show** the five closest matches.
+1. **Find the face.** A small model finds your face and the shape of it.
+2. **Describe it** as 128 numbers, using a model trained to tell faces apart.
+3. **Compare** those numbers with each star's average, worked out from many photos of them.
+4. **Say how close it is** in words, including when nobody is a good match.
 
-You can turn face detection, clean-up and the top-five list on or off in the app.
+## How good is it?
+
+The first version used ResNet50, which was trained to recognise objects rather than faces. I tested both on the same photos, leaving out the photo being tested each time:
+
+| | Right star first | In the top five |
+|---|---|---|
+| First version (ResNet50) | 19% | 46% |
+| This version | 89% | 96% |
+
+I also gave the new version one photo of each star that it had never seen. It put the right name first for 134 of the 142.
 
 > [!NOTE]
-> This is for fun. ResNet50 was trained to recognise objects, not people, so lighting, pose and background affect the result. A high score doesn't mean two people really look alike, and the app can't identify anyone.
-
-**For better matches:** use good light, face the camera and take off sunglasses or hats.
+> This is for fun. It always finds someone, even if nobody looks much like you, and models like this are less reliable for some groups of people than others. Don't use it to work out who somebody is.
 
 ## Run it yourself
 
-You need Python 3.9 or newer. The download is about 300 MB because it includes the photos.
+```bash
+git clone --depth 1 https://github.com/Anasarfeen123/Celeb_Classifier.git
+cd Celeb_Classifier
+python3 -m http.server 8000 -d site
+```
+
+Then open <http://localhost:8000>. Run the tests with `npm test` (Node 22, nothing to install).
+
+## The original Python version
+
+The first version, a [Streamlit](https://streamlit.io) app, is still here in `app.py`:
 
 ```bash
-git clone https://github.com/Anasarfeen123/Celeb_Classifier.git
-cd Celeb_Classifier
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Then open <http://localhost:8501>.
-
-## Use different celebrities
-
-```bash
-python extract_dataset.py               # download photos using Bing image search
-python namexExtractor.py                # list the photos in filenames.pkl
-python generate_features.py --balance   # turn them into numbers
-```
-
-The last command rebuilds `features.pkl` and `filenames_processed.pkl`, which the app reads when it starts.
-
 ## How it's organised
 
-| File | What it does |
+| Where | What it is |
 |---|---|
-| `app.py` | The web app |
-| `extract_dataset.py` | Downloads the photos |
-| `namexExtractor.py` | Lists the photos for the next step |
-| `generate_features.py` | Turns each photo into numbers |
-| `data/` | The photos, one folder per person |
+| `site/` | The website |
+| `site/match.js` | The comparing and the wording |
+| `site/people.json` | Each star's numbers and photo credit |
+| `tests/` | Checks on the matching, the data and the credits |
+| `app.py`, `generate_features.py` and the other Python files | The original version |
 
-## Licence
+## Credits and licence
 
-[GPL-3.0](LICENSE)
+The code is [GPL-3.0](LICENSE). The website's photos come from Wikimedia Commons, each under its own licence, and every photographer is credited on the page. The people in them have nothing to do with this project.
+
+The face models and code are from [face-api](https://github.com/vladmandic/face-api) (MIT), and the lettering is [Poppins](https://fonts.google.com/specimen/Poppins) (SIL Open Font Licence).

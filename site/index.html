@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celebrity Lookalike Finder</title>
+<meta name="description" content="Take a photo and see which of 142 film stars you look most like. Your photo never leaves your device.">
+<meta name="theme-color" content="#0c0c10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Celebrity Lookalike Finder</h1>
+  <p>Find out which celebrity mirrors your vibe</p>
+</header>
+<main>
+  <section class="stage" id="stage" data-state="ready" aria-label="Your photo">
+    <figure class="mirror" id="you">
+      <div class="glass">
+        <video id="video" playsinline muted hidden></video>
+        <canvas id="photo" width="720" height="900" hidden role="img" aria-label="Your photo"></canvas>
+        <div class="empty" id="empty"><p>Your face goes here.</p></div>
+        <div class="count" id="count" hidden></div>
+      </div>
+      <figcaption hidden>You</figcaption>
+    </figure>
+    <figure class="mirror" id="star" hidden>
+      <div class="glass"><img id="starPhoto" alt=""></div>
+      <figcaption id="starName"></figcaption>
+    </figure>
+  </section>
+
+  <p class="status" id="status" role="status"></p>
+
+  <div class="controls" id="controls">
+    <button class="main" id="camera" type="button">Use my camera</button>
+    <button class="main" id="snap" type="button" hidden>Take the photo</button>
+    <label class="second" id="pick">Choose a photo<input type="file" id="file" accept="image/*"></label>
+    <button class="second" id="stop" type="button" hidden>Turn the camera off</button>
+  </div>
+  <p class="private" id="private">Your photo never leaves this device. Nothing is uploaded or saved.</p>
+
+  <section id="result" hidden>
+    <div class="verdict"><p id="verdict"></p><p class="credit" id="starCredit"></p></div>
+    <div class="controls">
+      <button class="main" id="again" type="button">Try another photo</button>
+      <button class="second" id="save" type="button">Save as a picture</button>
+    </div>
+    <fieldset class="group"><legend>Compare me with</legend>
+      <label><input type="radio" name="group" value="all" checked><span>Everyone</span></label>
+      <label><input type="radio" name="group" value="india"><span>Indian cinema</span></label>
+      <label><input type="radio" name="group" value="world"><span>Hollywood</span></label>
+    </fieldset>
+    <h2>Also in the running</h2>
+    <ol class="others" id="others"></ol>
+  </section>
+
+  <details id="tips"><summary>Tips for a better match</summary>
+    <ul><li>Face the camera, looking straight ahead.</li><li>Use soft, even light on your face.</li><li>Take off sunglasses and hats.</li><li>Make sure only one person is in the photo.</li></ul>
+  </details>
+  <details id="how"><summary>How it works, and how far to trust it</summary>
+    <p>A small face model running in your browser turns your face into 128 numbers. The page compares them with the average numbers for each of 142 stars and shows the closest five.</p>
+    <p>To test it, I gave it one new photo of each star. It put the right name first for 134 of the 142.</p>
+    <p><strong>It always finds someone,</strong> even if nobody looks much like you, so read the wording under your match. Models like this are also less reliable for some groups of people than others. It's for fun: don't use it to work out who somebody is.</p>
+  </details>
+  <details id="credits"><summary>Photo credits</summary>
+    <p>The photos of the stars come from Wikimedia Commons and are cropped to fit. The people in them have nothing to do with this site.</p><ul id="creditList"></ul>
+  </details>
+</main>
+<footer><p>Made by Anas Arfeen for Hack Club. <a href="https://github.com/Anasarfeen123/Celeb_Classifier">See the code</a></p></footer>
+<noscript><p class="status">This page needs JavaScript, because the matching happens in your browser.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

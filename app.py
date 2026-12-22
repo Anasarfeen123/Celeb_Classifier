@@ -331,7 +331,6 @@ st.markdown("""
     </style>
 
     <div class="hero">
-        <img src="https://raw.githubusercontent.com/Anasarfeen123/Celeb_Classifier/main/hc.jpg" alt="Hack Club Logo"/>
         <h1>Celebrity Lookalike Finder</h1>
         <h3>Find out which celebrity mirrors your vibe 🎥</h3>
         <p>Powered by AI with Face Detection</p>
