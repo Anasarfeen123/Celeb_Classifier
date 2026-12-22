@@ -455,6 +455,6 @@ st.markdown("""
 <hr style='border: none; border-top: 1px solid rgba(255,255,255,0.15); margin: 35px 0;'>
 <p style='text-align: center; color: #888; font-size: 0.85rem;'>
     Made with ❤️ using ResNet50 Deep Learning • Face Detection • Image Enhancement
-    By Hackclub (Made by Anas Arfeen)
+    Made by Anas Arfeen
 </p>
 """, unsafe_allow_html=True)

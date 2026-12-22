@@ -44,12 +44,17 @@ Then open <http://localhost:8000>. Run the tests with `npm test` (Node 22, nothi
 
 ## The original Python version
 
-The first version, a [Streamlit](https://streamlit.io) app, is still here in `app.py`:
+The first version, a [Streamlit](https://streamlit.io) app, is still here in `app.py`. The photos it used have been removed, so collect your own first:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt icrawler
+python extract_dataset.py               # download photos using Bing image search
+python namexExtractor.py                # list them
+python generate_features.py --balance   # turn them into numbers
 streamlit run app.py
 ```
+
+Search results are usually copyrighted, so keep those photos to yourself.
 
 ## How it's organised
 
