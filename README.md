@@ -1,10 +1,16 @@
+<div align="center">
+
 # Celebrity Lookalike Finder
 
 Take a photo and see which of 142 film stars you look most like.
 
-### [Try it in your browser →](https://anasarfeen123.github.io/Celeb_Classifier/)
+[![Try it in your browser](https://img.shields.io/badge/Try%20it%20in%20your%20browser-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/Celeb_Classifier/)
+
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-59636e)](LICENSE)
 
 ![The start page: a dressing-room mirror ringed with light bulbs, with buttons to use the camera or choose a photo](docs/screenshot.png)
+
+</div>
 
 - **Private:** the matching happens on your device. Your photo is never uploaded or saved.
 - **Your top five:** your closest match appears in the mirror next to yours, followed by four more.
